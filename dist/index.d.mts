@@ -1,5 +1,5 @@
 import * as _prisma_client_runtime_library from '@prisma/client/runtime/library';
-import { PureAbility, AbilityTuple, AbilityBuilder } from '@casl/ability';
+import { Ability, AbilityTuple, AbilityBuilder } from '@casl/ability';
 import { PrismaQuery } from '@casl/prisma';
 import { Prisma } from '@prisma/client';
 
@@ -55,7 +55,7 @@ type PrismaCaslOperation = 'create' | 'createMany' | 'createManyAndReturn' | 'up
  * @param model Prisma model
  * @returns Enriched query with casl authorization
  */
-declare function applyCaslToQuery(operation: PrismaCaslOperation, args: any, abilities: PureAbility<AbilityTuple, PrismaQuery>, model: Prisma.ModelName, queryAllRuleRelations?: boolean): {
+declare function applyCaslToQuery(operation: PrismaCaslOperation, args: any, abilities: Ability<AbilityTuple, PrismaQuery>, model: Prisma.ModelName, queryAllRuleRelations?: boolean): {
     creationTree: CreationTree | undefined;
     args: any;
     mask: Record<string, any>;
@@ -91,14 +91,14 @@ declare function applyCaslToQuery(operation: PrismaCaslOperation, args: any, abi
  * @returns enriched prisma client
  * @returns
  */
-declare function useCaslAbilities(getAbilityFactory: () => AbilityBuilder<PureAbility<AbilityTuple, PrismaQuery>>, opts?: PrismaExtensionCaslOptions): (client: any) => {
+declare function useCaslAbilities(getAbilityFactory: () => AbilityBuilder<Ability<any, PrismaQuery, any>>, opts?: PrismaExtensionCaslOptions): (client: any) => {
     $extends: {
         extArgs: {
             result: {};
             model: {};
             query: {};
             client: {
-                $casl: () => (extendFactory: (factory: AbilityBuilder<PureAbility<AbilityTuple, PrismaQuery>>) => AbilityBuilder<PureAbility<AbilityTuple, PrismaQuery>>) => _prisma_client_runtime_library.DynamicClientExtensionThis<Prisma.TypeMap<_prisma_client_runtime_library.InternalArgs & {
+                $casl: () => (extendFactory: (factory: AbilityBuilder<Ability<any, PrismaQuery, any>>) => AbilityBuilder<Ability<any, PrismaQuery, any>>) => _prisma_client_runtime_library.DynamicClientExtensionThis<Prisma.TypeMap<_prisma_client_runtime_library.InternalArgs & {
                     result: {};
                     model: {};
                     query: {};

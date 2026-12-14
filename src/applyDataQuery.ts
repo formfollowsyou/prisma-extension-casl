@@ -1,10 +1,10 @@
-import { AbilityTuple, PureAbility } from '@casl/ability'
-import { accessibleBy, createPrismaAbility, PrismaQuery } from '@casl/prisma'
+import { AbilityTuple, Ability } from '@casl/ability'
+import { createPrismaAbility, PrismaQuery } from '@casl/prisma'
 import { Prisma } from '@prisma/client'
 import { applyAccessibleQuery } from './applyAccessibleQuery'
 import { applyWhereQuery } from './applyWhereQuery'
 import { CreationTree } from './convertCreationTreeToSelect'
-import { caslNestedOperationDict, getPermittedFields, PrismaCaslOperation, propertyFieldsByModel, relationFieldsByModel } from './helpers'
+import { accessibleQueryOf, caslNestedOperationDict, getPermittedFields, PrismaCaslOperation, propertyFieldsByModel, relationFieldsByModel } from './helpers'
 import './polyfills'
 
 /**
@@ -24,7 +24,7 @@ import './polyfills'
  * @returns enriched query with casl authorization or Error
  */
 export function applyDataQuery(
-    abilities: PureAbility<AbilityTuple, PrismaQuery>,
+    abilities: Ability<AbilityTuple, PrismaQuery>,
     args: any,
     operation: PrismaCaslOperation,
     action: string,
@@ -62,7 +62,7 @@ export function applyDataQuery(
                                 }
                             }
                             tree.mutation.push({ fields: [...argFields], where: argsEntry.where })
-                            const nestedAbilities = createPrismaAbility(abilities.rules.filter((rule) => {
+                            const nestedAbilities = createPrismaAbility<Ability<AbilityTuple, PrismaQuery>>(abilities.rules.filter((rule) => {
                                 if (rule.fields && rule.subject === model) {
                                     if (rule.inverted) {
                                         return argFields.isDisjointFrom(new Set(rule.fields))
@@ -130,7 +130,7 @@ export function applyDataQuery(
                             mutation[field][nestedAction] = dataQuery.args
                             // connection works like a where query, so we apply it
                             if (isConnection) {
-                                const accessibleQuery = accessibleBy(abilities, mutationAction)[relationModel.type as Prisma.ModelName]
+                                const accessibleQuery = accessibleQueryOf(abilities, mutationAction, relationModel.type as Prisma.ModelName)
 
                                 if (Array.isArray(mutation[field][nestedAction])) {
                                     mutation[field][nestedAction] = mutation[field][nestedAction].map((q) => applyAccessibleQuery(q, accessibleQuery))

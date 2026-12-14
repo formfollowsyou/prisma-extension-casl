@@ -1,11 +1,11 @@
-import { AbilityTuple, PureAbility } from '@casl/ability'
-import { accessibleBy, PrismaQuery } from '@casl/prisma'
+import { AbilityTuple, Ability } from '@casl/ability'
+import { PrismaQuery } from '@casl/prisma'
 import { Prisma } from '@prisma/client'
 import { applyDataQuery } from "./applyDataQuery"
 import { applyIncludeSelectQuery } from "./applyIncludeSelectQuery"
 import { applyRuleRelationsQuery } from './applyRuleRelationsQuery'
 import { applyWhereQuery } from "./applyWhereQuery"
-import { caslOperationDict, PrismaCaslOperation } from "./helpers"
+import { accessibleQueryOf, caslOperationDict, PrismaCaslOperation } from "./helpers"
 import { transformDataToWhereQuery } from "./transformDataToWhereQuery"
 
 /**
@@ -17,10 +17,10 @@ import { transformDataToWhereQuery } from "./transformDataToWhereQuery"
  * @param model Prisma model
  * @returns Enriched query with casl authorization
  */
-export function applyCaslToQuery(operation: PrismaCaslOperation, args: any, abilities: PureAbility<AbilityTuple, PrismaQuery>, model: Prisma.ModelName, queryAllRuleRelations?: boolean) {
+export function applyCaslToQuery(operation: PrismaCaslOperation, args: any, abilities: Ability<AbilityTuple, PrismaQuery>, model: Prisma.ModelName, queryAllRuleRelations?: boolean) {
     const operationAbility = caslOperationDict[operation]
 
-    accessibleBy(abilities, operationAbility.action)[model]
+    accessibleQueryOf(abilities, operationAbility.action, model)
 
     let creationTree = undefined
     if (operationAbility.dataQuery && args.data) {
