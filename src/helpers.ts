@@ -1,6 +1,6 @@
-import { AbilityTuple, PureAbility, Subject, subject } from '@casl/ability'
+import { AbilityTuple, ForbiddenError, Ability, Subject, subject } from '@casl/ability'
 import { permittedFieldsOf } from '@casl/ability/extra'
-import { prismaQuery, PrismaQuery } from '@casl/prisma'
+import { accessibleBy, prismaQuery, PrismaQuery } from '@casl/prisma'
 import { Prisma } from '@prisma/client'
 import type { DMMF } from '@prisma/generator-helper'
 
@@ -146,7 +146,7 @@ export function pick<T extends Record<string, K>, K extends keyof T>(obj: T | un
  * @returns 
  */
 export function getPermittedFields(
-    abilities: PureAbility<AbilityTuple, PrismaQuery>,
+    abilities: Ability<AbilityTuple, PrismaQuery>,
     action: string,
     model: string,
     obj?: any
@@ -169,6 +169,11 @@ export function getPermittedFields(
 export function getSubject(model: string, obj: any) {
     const subjectFields = subjectFieldsByModel[model]
     return subject(model, pick(obj, subjectFields))
+}
+
+export function accessibleQueryOf(abilities: Ability<AbilityTuple, PrismaQuery>, action: string, model: Prisma.ModelName) {
+    ForbiddenError.from(abilities).setMessage(`It's not allowed to run "${action}" on "${model}"`).throwUnlessCan(action, model)
+    return accessibleBy(abilities as Ability<[string, Prisma.ModelName], PrismaQuery>, action).ofType(model)
 }
 
 export function getFluentField(data: any) {

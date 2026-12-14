@@ -1,4 +1,4 @@
-import { AbilityBuilder, PureAbility } from '@casl/ability'
+import { AbilityBuilder, Ability } from '@casl/ability'
 import {
   createPrismaAbility,
   PrismaQuery,
@@ -6,7 +6,7 @@ import {
 } from '@casl/prisma'
 import { Post, Thread, Topic, User } from '@prisma/client'
 
-type AppAbility = PureAbility<
+type AppAbility = Ability<
   [
     string,
     Subjects<{

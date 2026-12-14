@@ -1,4 +1,4 @@
-import { AbilityBuilder, AbilityTuple, PureAbility } from '@casl/ability'
+import { AbilityBuilder, Ability } from '@casl/ability'
 import { PrismaQuery } from '@casl/prisma'
 import { Prisma, PrismaClient, PrismaPromise } from '@prisma/client'
 import { applyCaslToQuery } from './applyCaslToQuery'
@@ -36,7 +36,7 @@ export { applyCaslToQuery }
  * @returns 
  */
 export function useCaslAbilities(
-    getAbilityFactory: () => AbilityBuilder<PureAbility<AbilityTuple, PrismaQuery>>,
+    getAbilityFactory: () => AbilityBuilder<Ability<any, PrismaQuery, any>>,
     opts?: PrismaExtensionCaslOptions) {
     // Set default options
     const txMaxWait = opts?.txMaxWait ?? 30000
@@ -55,7 +55,7 @@ export function useCaslAbilities(
             reject: (error: unknown) => void;
         }>> = {};
 
-        function extendCaslAbilities(extendFactory: (factory: AbilityBuilder<PureAbility<AbilityTuple, PrismaQuery>>) => AbilityBuilder<PureAbility<AbilityTuple, PrismaQuery>>) {
+        function extendCaslAbilities(extendFactory: (factory: AbilityBuilder<Ability<any, PrismaQuery, any>>) => AbilityBuilder<Ability<any, PrismaQuery, any>>) {
 
             // alter the getAblities function shortly
             const extendedClient = client.$extends({
@@ -88,7 +88,7 @@ export function useCaslAbilities(
         }
 
 
-        const allOperations = (getAbilities: () => AbilityBuilder<PureAbility<AbilityTuple, PrismaQuery>>) => ({
+        const allOperations = (getAbilities: () => AbilityBuilder<Ability<any, PrismaQuery, any>>) => ({
             async $allOperations<T>({ args, query, model, operation, ...rest }: { args: any, query: any, model: any, operation: any }) {
 
                 const { fluentModel, fluentRelationModel, fluentRelationField } = getFluentModel(model, rest)

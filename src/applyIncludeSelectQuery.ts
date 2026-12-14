@@ -1,4 +1,4 @@
-import { AbilityTuple, PureAbility } from '@casl/ability'
+import { AbilityTuple, Ability } from '@casl/ability'
 import { PrismaQuery } from '@casl/prisma'
 import { applyWhereQuery } from './applyWhereQuery'
 import { relationFieldsByModel } from './helpers'
@@ -17,7 +17,7 @@ import { relationFieldsByModel } from './helpers'
  * @returns enriched query with casl authorization
  */
 export function applyIncludeSelectQuery(
-    abilities: PureAbility<AbilityTuple, PrismaQuery>,
+    abilities: Ability<AbilityTuple, PrismaQuery>,
     args: any,
     model: string,
 ) {

@@ -1,9 +1,9 @@
 
-import { AbilityTuple, PureAbility } from '@casl/ability'
-import { accessibleBy, PrismaQuery } from '@casl/prisma'
+import { AbilityTuple, Ability } from '@casl/ability'
+import { PrismaQuery } from '@casl/prisma'
 import { Prisma } from '@prisma/client'
 import { applyAccessibleQuery } from './applyAccessibleQuery'
-import { relationFieldsByModel } from './helpers'
+import { accessibleQueryOf, relationFieldsByModel } from './helpers'
 
 
 /**
@@ -22,7 +22,7 @@ import { relationFieldsByModel } from './helpers'
  * @returns enriched query with casl authorization
  */
 export function applyWhereQuery(
-    abilities: PureAbility<AbilityTuple, PrismaQuery>,
+    abilities: Ability<AbilityTuple, PrismaQuery>,
     args: any,
     action: string,
     model: string,
@@ -34,7 +34,7 @@ export function applyWhereQuery(
         throw new Error(`Model ${model} does not exist on Prisma Client`)
     }
 
-    const accessibleQuery = accessibleBy(abilities, action)[prismaModel]
+    const accessibleQuery = accessibleQueryOf(abilities, action, prismaModel)
 
     if (Object.keys(accessibleQuery).length > 0) {
         if (args === true) {
